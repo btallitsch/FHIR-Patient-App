@@ -1,0 +1,371 @@
+/* ─────────────────────────────────────────────
+   ClinicalForm — Global Styles
+   Design: medical-grade utility, clean & structured
+   ───────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap');
+
+/* ── Variables ─────────────────────────────── */
+:root {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --border: #dde1e9;
+  --border-focus: #2563eb;
+  --text: #0f1623;
+  --text-2: #4b5563;
+  --text-3: #9ca3af;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-light: #eff6ff;
+  --success: #059669;
+  --success-light: #ecfdf5;
+  --error: #dc2626;
+  --error-light: #fef2f2;
+  --warning: #d97706;
+  --warning-light: #fffbeb;
+  --section-border: #e2e8f0;
+  --section-header: #f1f5f9;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-serif: 'IBM Plex Serif', Georgia, serif;
+}
+
+/* ── Reset ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Shell ─────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Header ────────────────────────────────── */
+.app-header {
+  background: var(--text);
+  color: white;
+  padding: 1rem 2rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  border-bottom: 3px solid var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header-logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo-icon { font-size: 1.75rem; }
+.logo-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.logo-sub { font-size: 0.7rem; color: #93c5fd; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+
+.header-lookup { display: flex; flex-direction: column; gap: 0.4rem; }
+.lookup-label { font-size: 0.7rem; color: #94a3b8; letter-spacing: 0.06em; text-transform: uppercase; }
+.lookup-row { display: flex; gap: 0.5rem; }
+.lookup-input {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.lookup-input::placeholder { color: #64748b; }
+.lookup-input:focus { border-color: #60a5fa; }
+
+.header-status { display: flex; align-items: center; }
+.status-success-group { display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-end; }
+
+/* ── Badges ────────────────────────────────── */
+.badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.badge-idle { background: #334155; color: #94a3b8; }
+.badge-loading { background: #1e3a5f; color: #60a5fa; animation: pulse 1.2s ease-in-out infinite; }
+.badge-success { background: #064e3b; color: #34d399; }
+.badge-dirty { background: #7c2d12; color: #fb923c; }
+.badge-error { background: #450a0a; color: #f87171; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+/* ── Summary Bar ───────────────────────────── */
+.summary-bar {
+  background: var(--primary);
+  color: white;
+  padding: 0.6rem 2rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #1e40af;
+}
+.summary-field { display: flex; flex-direction: column; gap: 0.15rem; }
+.summary-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.07em; color: #93c5fd; }
+.summary-value { font-size: 0.8rem; font-weight: 600; }
+.summary-value.mono { font-family: var(--font-mono); }
+
+/* ── Main ──────────────────────────────────── */
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Empty / Loading / Error States ────────── */
+.empty-state, .loading-state, .error-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  color: var(--text-2);
+}
+.empty-icon, .error-icon { font-size: 3rem; margin-bottom: 1rem; }
+.empty-state h2, .error-state h2 { font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--text); }
+.empty-state p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+.hint-text { color: var(--text-3); font-size: 0.85rem; }
+.hint-text code {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.loading-pulse {
+  font-size: 3rem;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ── Form Section ──────────────────────────── */
+.form-section {
+  background: var(--surface);
+  border: 1px solid var(--section-border);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  background: var(--section-header);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-icon { font-size: 1rem; }
+.section-title {
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.section-body { padding: 1.25rem; }
+
+.secondary-insurance .section-header { background: #f8fafc; }
+.secondary-insurance { border-left: 3px solid #e2e8f0; }
+
+/* ── Field Grid ────────────────────────────── */
+.field-grid {
+  display: grid;
+  gap: 1rem;
+}
+.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 900px) {
+  .cols-3, .cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+  .app-header { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+
+.field-row {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* ── Form Fields ───────────────────────────── */
+.field-group { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.required-mark { color: var(--error); }
+
+.field-input {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  appearance: none;
+}
+
+.field-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background: #fefeff;
+}
+
+.field-input:disabled {
+  background: var(--surface-2);
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+.field-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7280' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+.field-hint {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  font-style: italic;
+}
+
+/* ── Checkbox ──────────────────────────────── */
+.checkbox-group { flex-direction: row; align-items: center; }
+.checkbox-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.checkbox-input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.checkbox-text { font-size: 0.875rem; color: var(--text); }
+
+/* ── Blood Pressure Compound ────────────────── */
+.bp-compound { display: flex; flex-direction: column; gap: 0.3rem; }
+.bp-inputs { display: flex; align-items: center; gap: 0.4rem; }
+.bp-input { flex: 1; text-align: center; }
+.bp-slash { font-size: 1.1rem; color: var(--text-3); font-weight: 300; }
+
+/* ── Vitals date row ──────────────────────── */
+.vitals-date-row { margin-bottom: 1rem; max-width: 220px; }
+
+/* ── Mailing Address ───────────────────────── */
+.mailing-address {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border);
+}
+.subsection-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-2);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ── Buttons ───────────────────────────────── */
+.btn {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover { background: var(--primary-light); }
+
+.btn-ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  border-color: rgba(255,255,255,0.2);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+/* ── Form Actions ──────────────────────────── */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn-save { padding: 0.55rem 1.5rem; font-size: 0.875rem; }
+
+.btn-ghost.form-actions-ghost {
+  color: var(--text-2);
+  border-color: var(--border);
+}
+.btn-ghost.form-actions-ghost:hover { background: var(--surface-2); }
+
+/* ── Spinner ───────────────────────────────── */
+.spinner {
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Mono utility ──────────────────────────── */
+.mono { font-family: var(--font-mono); }
